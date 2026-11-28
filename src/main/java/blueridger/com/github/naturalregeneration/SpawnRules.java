@@ -32,7 +32,7 @@ public class SpawnRules {
 			if (Animal.class.isInstance(ent) && !Spider.class.isInstance(ent)) {
 				event.setResult(Result.DENY);
 				LOGGER.debug("Denied natural spawn of " + ent.getType().toShortString());
-			} else if (Salmon.class.isInstance(ent) && Cod.class.isInstance(ent)) {
+			} else if (Salmon.class.isInstance(ent) || Cod.class.isInstance(ent)) {
 				if (Utils.sameWithin(ent, NaturalBreeding.DEFAULT_NEW_SCHOOL_SEARCH_RADIUS) > NaturalBreeding.DEFAULT_NEW_SCHOOL_SEARCH_COUNT) {
 					event.setResult(Result.DENY);
 					return;
